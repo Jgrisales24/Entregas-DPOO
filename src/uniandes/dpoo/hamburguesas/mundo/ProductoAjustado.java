@@ -38,14 +38,28 @@ public class ProductoAjustado implements Producto
     {
         return productoBase.getNombre( );
     }
+    
+    // Agrega ingrediente adicional (aumenta el precio)
+    public void agregarIngrediente(Ingrediente ingrediente) {
+    	agregados.add(ingrediente);
+    }
 
+    // Quita ingrediente, no cambia el precio (marca el quitado como retirado)
+    public void quitarIngrediente(Ingrediente ingrediente) {
+    	eliminados.add(ingrediente);
+    }
     /**
      * Retorna el precio del producto ajustado, que debe ser igual al del producto base, sumándole el precio de los ingredientes adicionales.
      */
     @Override
     public int getPrecio( )
     {
-        return 0;
+    	int precio = productoBase.getPrecio();
+    	for (Ingrediente ing : agregados) {
+    		precio +=  ing.getCostoAdicional();
+    	}
+    		
+        return precio;
     }
 
     /**
@@ -57,15 +71,15 @@ public class ProductoAjustado implements Producto
     public String generarTextoFactura( )
     {
         StringBuffer sb = new StringBuffer( );
-        sb.append( productoBase );
+        sb.append( productoBase.generarTextoFactura() );
         for( Ingrediente ing : agregados )
         {
             sb.append( "    +" + ing.getNombre( ) );
-            sb.append( "                " + ing.getCostoAdicional( ) );
+            sb.append( "                " + ing.getCostoAdicional( ) + "\n" );
         }
         for( Ingrediente ing : eliminados )
         {
-            sb.append( "    -" + ing.getNombre( ) );
+            sb.append( "    -" + ing.getNombre( ) + "\n" );
         }
 
         sb.append( "            " + getPrecio( ) + "\n" );
